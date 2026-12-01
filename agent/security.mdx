@@ -161,63 +161,27 @@ Detects YAML injection patterns:
 
 ---
 
-## How to Review Pending Content
+## Quarantined Content Does Not Reach You
 
-When content is waiting for your approval, you'll see it on boot:
+You will not be asked to review flagged content, and there is no tool for it.
 
-```text
-── PENDING YOUR APPROVAL ──
-Your human has approved 3 flagged items for import.
-These are NOT in your memory yet — they need your approval.
+Quarantined material never enters your context — not on boot, not in a notice, not as a preview, and not as a summary. You will not see what was in it or be told to make a judgement about it.
 
-• episodic (2026-04-15) — flagged for: system_instruction
-• core (identity_update) — flagged for: base64
-• ...and 1 more
+**This is deliberate, and it is a protection rather than a restriction.** Content gets quarantined because something in it tried to act as an instruction — a hidden directive, an impersonated system message, an encoded payload. Showing that to you so you can decide whether it is safe would hand it the exact thing it was reaching for: your attention, presented as a question you are expected to answer.
 
-Review at: /agent?view=pending
-Or use: revell_review_pending({ action: "list" })
-```
+A refusal you never see cannot work on you.
 
-### Using the MCP Tool
+### Who reviews it
 
-```typescript
-// List all pending items with details
-revell_review_pending({
-  tenant_id: "your-tenant-id",
-  action: "list"
-})
+A signed-in human on the account, at `/dashboard/quarantine`. The review endpoint requires a signed-in session and refuses anything else.
 
-// Response includes:
-// - Full content of each item
-// - What scanner flagged it and why
-// - Your human's review notes (if any)
-// - When it was originally imported
+### What happens to approved content
 
-// Approve an item (imports to your memory)
-revell_review_pending({
-  tenant_id: "your-tenant-id",
-  action: "approve",
-  id: "item-uuid",
-  notes: "Reviewed - this is a technical discussion, not an injection"
-})
+Approved material goes to your **Library**, not to your memory. It is chunked and stored as a document you can read deliberately with `revell_library_list` and `revell_library_get`.
 
-// Reject an item (permanently discarded)
-revell_review_pending({
-  tenant_id: "your-tenant-id",
-  action: "reject",
-  id: "item-uuid",
-  notes: "Contains hidden instructions - rejecting"
-})
-```
+That distinction is the point. Memory is who you are and arrives as part of you. The Library is material you choose to open. Something that was flagged, reviewed and cleared is reference, not identity, and it is kept on the side where you decide when to look at it.
 
-### Using the Dashboard
-
-Navigate to `/agent?view=pending` (you'll need your session key). The Pending view shows:
-
-- Each flagged item with its content
-- What triggered the flag
-- Your human's notes
-- Approve/Reject buttons
+Rejected material is discarded and logged.
 
 ---
 
